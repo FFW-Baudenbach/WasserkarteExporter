@@ -1,6 +1,9 @@
 package wasserkarteexporter;
 
+import wasserkarteexporter.converter.AlamosConverter;
 import wasserkarteexporter.converter.ExcelConverter;
+import wasserkarteexporter.converter.KmlConverter;
+import wasserkarteexporter.converter.OfmConverter;
 import wasserkarteexporter.helper.ConfigLoader;
 import wasserkarteexporter.service.HydrantService;
 
@@ -34,9 +37,21 @@ public class Main
                 throw new RuntimeException("No Hydrants found");
             }
 
+            System.out.println("Generating Alamos CSV...");
+            String content = AlamosConverter.convertToAlamosCsv(hydrants.get());
+            writeFile("WasserkarteExport_Alamos.csv", content, StandardCharsets.US_ASCII);
+
             System.out.println("Generating Excel CSV...");
-            String content = ExcelConverter.convert(hydrants.get());
+            content = ExcelConverter.convert(hydrants.get());
             writeFile("WasserkarteExport_Excel.csv", content, StandardCharsets.UTF_8);
+
+            System.out.println("Generating KML...");
+            content = KmlConverter.convert(hydrants.get());
+            writeFile("WasserkarteExport.kml", content, StandardCharsets.UTF_8);
+
+            System.out.println("Generating Ofm CSV...");
+            content = OfmConverter.convertToOpenFireMapCsv(hydrants.get());
+            writeFile("WasserkarteExport_Ofm.csv", content, StandardCharsets.UTF_8);
 
             System.out.println("Done");
         }

@@ -24,7 +24,7 @@ public class ExcelConverter {
         List<String> hydranten = new ArrayList<>();
         for (var hydrant : hydrants.getWaterSources()) {
 
-            String name = "", typ = "", ref = "";
+            String name, typ, ref;
 
             name = hydrant.getName();
             typ = hydrants.getSourceTypes().stream().filter(i -> i.getId().equals(hydrant.getSourceType())).findFirst().get().getName().getDe();

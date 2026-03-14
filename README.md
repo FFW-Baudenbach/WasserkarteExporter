@@ -72,15 +72,9 @@ Nr;Name;Typ
 ```
 ... openfiremap format
 ```csv
-emergency;longitude;latitude;fire_hydrant:type;fire_hydrant:pressure
-fire_hydrant;10.5361927;49.6234328;pillar;yes
-fire_hydrant;10.5361173;49.6231482;underground;yes
-```
-... fireboard format
-```csv
-Name;Anmerkungen;Latitude;Longitude
-101;"Baudenbach, Feuerwehrhaus";49.6234328;10.5361927
-122;"Baudenbach, Feuerwehrhaus";49.6231482;10.5361173
+emergency;ref;longitude;latitude;fire_hydrant:type;fire_hydrant:pressure
+fire_hydrant;101;10.5361927;49.6234328;pillar;yes
+fire_hydrant;122;10.5361173;49.6231482;underground;yes
 ```
 
 ### Usage
